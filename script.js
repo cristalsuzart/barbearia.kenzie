@@ -19,27 +19,51 @@ const barbearia = {
   
   
 function buscaCortePorId(id) {
+    const corte = barbearia.cortes.find((corte) => corte.id === id);
+    return corte || "Corte não encontrado";
 }
 
 function buscaBarbaPorId(id) {
+    const barba = barbearia.barbas.find((barba) => barba.id === id);
+    return barba || "Barba não encontrada";
 }
 
 function verificaStatusBarbearia() {
+    return barbearia.estaAberto ? "Estamos abertos" : "Estamos fechados";
 }
 
 function retornaTodosCortes() {
+    return barbearia.cortes;
 }
 
 function retornaTodasBarbas() {
+    return barbearia.barbas;
 }
 
 function criaPedido(nomeCliente, corteId, barbaId) {
+    const corte = buscaCortePorId(corteId);
+    const barba = buscaBarbaPorId(barbaId);
+
+    const pedido = {
+        nome: nomeCliente,
+        pedidoCorte: corte.tipo,
+        pedidoCortePreco: corte.valor,
+        pedidoBarba: barba.tipo,
+        pedidoBarbaPreco: barba.valor,
+    };
+
+    return pedido;
 }
 
 function atualizarServico(lista, id, valor, tipo) {
+    const index = lista.findIndex((item) => item.id === id);
+    lista[index].valor = valor;
+    lista[index].tipo = tipo;
+    return lista;
 }
 
 function calculaTotal(pedido) {
+    return pedido.pedidoCortePreco + pedido.pedidoBarbaPreco;
 }
   
   
